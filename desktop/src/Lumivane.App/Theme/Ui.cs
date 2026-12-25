@@ -24,7 +24,8 @@ public static class Ui
     public static void Tip(Control c, string? text) { if (!string.IsNullOrEmpty(text)) ToolTip.SetTip(c, text); }
 
     public static IBrush Res(Control c, string key) =>
-        c.TryFindResource(key, c.ActualThemeVariant, out var v) && v is IBrush b ? b : Brushes.Gray;
+        c.TryFindResource(key, c.ActualThemeVariant, out var v) && v is IBrush b ? b :
+        Application.Current is { } app && app.TryFindResource(key, app.ActualThemeVariant, out var av) && av is IBrush ab ? ab : Brushes.Gray;
 
     public static void Tint(AvaloniaObject c, AvaloniaProperty p, string key) => c.Bind(p, new DynamicResourceExtension(key));
 

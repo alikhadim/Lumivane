@@ -91,7 +91,7 @@ public static class HomePage
             int n = Math.Min(6, v.Count);
             for (int i = 0; i < 6; i++)
             {
-                dots[i].Fill = n == 0 ? new SolidColorBrush(Color.Parse("#8E8E93"), 0.25) : new SolidColorBrush(Ui.C(v[i * (v.Count - 1) / Math.Max(n - 1, 1)]));
+                dots[i].Fill = n == 0 ? new SolidColorBrush(Color.Parse("#8E8E93"), 0.25) : new SolidColorBrush(Ui.C(v[i * (v.Count - 1) / Math.Max(dots.Count - 1, 1)]));
             }
         });
         return b;
